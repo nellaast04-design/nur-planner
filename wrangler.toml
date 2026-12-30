@@ -9,7 +9,7 @@ compatibility_date = "2026-12-01"
 MAYAR_API_BASE = "https://api.mayar.id"
 MAX_DEVICES = "2"
 # Isi dengan ID produk Software License di Mayar.
-MAYAR_PRODUCT_ID = ""
+MAYAR_PRODUCT_ID = "9f152221-07f9-489c-9fb0-ccfb17ae69dc"
 
 [[kv_namespaces]]
 binding = "NUR_KV"
