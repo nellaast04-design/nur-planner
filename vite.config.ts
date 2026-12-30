@@ -13,9 +13,9 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // Halaman promosi berdiri sendiri: jangan di-cache dan jangan diarahkan ke aplikasi.
-        globIgnores: ['promo/**'],
-        navigateFallbackDenylist: [/\/promo\//],
+        // Halaman promosi & aktivasi berdiri sendiri: jangan di-cache dan jangan diarahkan ke aplikasi.
+        globIgnores: ['promo/**', 'aktivasi/**', 'shared/**'],
+        navigateFallbackDenylist: [/\/promo\//, /\/aktivasi\//, /\/api\//],
       },
       manifest: {
         name: 'Nur Planner — Islamic Life Planner',

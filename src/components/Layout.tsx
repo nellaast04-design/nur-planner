@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { BottomNavigation } from './BottomNavigation';
 import { Sidebar } from './Sidebar';
 import { Toaster } from './ui';
+import { AccessGate } from './AccessGate';
 import { usePrayerReminder } from '../hooks/usePrayerReminder';
 
 export function Layout() {
@@ -22,6 +23,7 @@ export function Layout() {
       </main>
       <BottomNavigation />
       <Toaster />
+      <AccessGate />
     </div>
   );
 }

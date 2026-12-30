@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nur Planner sudah pindah</title>
+  <meta name="theme-color" content="#F5FAFF" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --primary: #3699e5; --primary-strong: #2385d4; --ink: #14243a; --muted: #64748b; --soft: #e8f5ff; --line: #c7e3f5; --bg: #f5faff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink);
+      background: radial-gradient(120% 60% at 50% 0%, #d6edff 0%, var(--bg) 70%); line-height: 1.55; }
+    main { max-width: 440px; margin: 0 auto; padding: 36px 20px 48px; text-align: center; }
+    .mark { width: 56px; height: 56px; border-radius: 18px; background: var(--primary); display: inline-grid; place-items: center; box-shadow: 0 10px 22px -10px var(--primary); }
+    h1 { font-size: 26px; line-height: 1.25; margin: 20px 0 8px; letter-spacing: -0.02em; }
+    p { color: var(--muted); margin: 0 0 12px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; margin-top: 20px; text-align: left; }
+    .card h2 { font-size: 16px; margin: 0 0 6px; }
+    .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border-radius: 16px; border: 0; margin-top: 12px;
+      font: inherit; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-strong); }
+    .btn.soft { background: var(--soft); color: var(--primary-strong); box-shadow: none; border: 1px solid var(--line); }
+    .btn[disabled] { opacity: .5; cursor: default; }
+    small { display: block; color: var(--muted); margin-top: 8px; font-size: 13px; }
+    ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4A7 7 0 0 1 15.5 3.5Z" fill="#fff"/><path d="m18 6 .6 1.4L20 8l-1.4.6L18 10l-.6-1.4L16 8l1.4-.6L18 6Z" fill="#fff"/></svg></span>
+    <h1>Nur Planner sudah pindah rumah 🤍</h1>
+    <p>Terima kasih sudah memakai Nur Planner. Versi lengkap kini tersedia di alamat baru.</p>
+
+    <div class="card" id="backupCard">
+      <h2>1. Simpan catatan Anda dulu</h2>
+      <p id="backupInfo">Memeriksa catatan di perangkat ini…</p>
+      <button class="btn" id="backup" disabled>Simpan backup data</button>
+      <small>File <b>.json</b> tersimpan di folder Unduhan. Nanti bisa dibuka lewat <b>Pengaturan → Import Data</b> di Nur Planner yang baru.</small>
+    </div>
+
+    <div class="card">
+      <h2>2. Buka Nur Planner yang baru</h2>
+      <a class="btn soft" id="go" href="#">Lihat Nur Planner</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      /* Alamat baru Nur Planner. Ganti setelah hosting baru aktif. */
+      var NEW_URL = 'https://nur-planner.pages.dev/';
+      document.getElementById('go').href = NEW_URL + 'promo/';
+
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
+      var info = document.getElementById('backupInfo');
+      var btn = document.getElementById('backup');
+      var data = null;
+      try {
+        var raw = localStorage.getItem('nur-planner:data');
+        var parsed = raw ? JSON.parse(raw) : null;
+        data = parsed && parsed.state ? parsed.state : null;
+      } catch (e) { data = null; }
+
+      if (!data) {
+        info.textContent = 'Tidak ada catatan Nur Planner di perangkat/browser ini. Anda bisa langsung ke langkah 2.';
+        return;
+      }
+      var n = function (a) { return Array.isArray(a) ? a.length : 0; };
+      var days = data.worship && typeof data.worship === 'object' ? Object.keys(data.worship).length : 0;
+      info.textContent = 'Ditemukan: ' + n(data.goals) + ' goals/hajat, ' + n(data.duas) + ' doa, dan catatan ibadah ' + days + ' hari.';
+      btn.disabled = false;
+      btn.addEventListener('click', function () {
+        var stamp = new Date().toISOString().slice(0, 10);
+        var body = JSON.stringify({ app: 'nur-planner', exportedAt: new Date().toISOString(), data: data }, null, 2);
+        var url = URL.createObjectURL(new Blob([body], { type: 'application/json' }));
+        var a = document.createElement('a');
+        a.href = url; a.download = 'nur-planner-backup-' + stamp + '.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        btn.textContent = 'Tersimpan ✓ (ketuk lagi untuk menyimpan ulang)';
+      });
+    })();
+  </script>
+</body>
+</html>

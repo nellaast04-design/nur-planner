@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { Download, Moon, RotateCcw, Sun, SunMoon, Trash2, Upload } from 'lucide-react';
+import { Download, KeyRound, Moon, RotateCcw, Sun, SunMoon, Trash2, Upload } from 'lucide-react';
+import { useAccess } from '../hooks/useAccess';
 import type { Accent, ThemeMode } from '../types';
 import { useShallow } from 'zustand/react/shallow';
 import { getAppData, useAppStore } from '../store/appStore';
@@ -32,6 +33,7 @@ const MODES: { value: ThemeMode; label: string; icon: ReactNode }[] = [
 ];
 
 export default function Settings() {
+  const access = useAccess();
   const settings = useAppStore((s) => s.settings);
   const updateSettings = useAppStore((s) => s.updateSettings);
   const replaceAll = useAppStore((s) => s.replaceAll);
@@ -138,6 +140,31 @@ export default function Settings() {
             />
           </label>
         </Section>
+
+        {access.state === 'active' && (
+          <Section title="Akses & Perangkat">
+            <div className="flex items-start gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-success-soft text-success">
+                <KeyRound size={20} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[15px] font-bold text-ink">Nur Planner aktif ✓</p>
+                <p className="truncate text-[13px] text-muted">
+                  {[access.nama, access.email].filter(Boolean).join(' · ') || 'Kode aktivasi terpasang'}
+                </p>
+                <p className="mt-1 text-[13px] text-muted">
+                  Perangkat terpakai: <b className="text-ink">{access.terpakai}</b> dari {access.batas}
+                </p>
+              </div>
+            </div>
+            <a
+              href="./aktivasi/"
+              className="mt-4 flex h-11 items-center justify-center rounded-2xl border border-line bg-soft text-[14px] font-semibold text-primary-ink"
+            >
+              Kelola perangkat / ganti HP
+            </a>
+          </Section>
+        )}
 
         <Section title="Data">
           <p className="mb-4 text-[13.5px] leading-relaxed text-muted">

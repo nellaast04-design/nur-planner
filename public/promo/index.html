@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Nur Planner — Jadwal sholat, dzikir & catatan ibadah harian</title>
-  <meta name="description" content="Aplikasi gratis untuk jadwal sholat, tracker ibadah, dzikir pagi & petang, Surat Al-Waqi'ah, kumpulan doa, tasbih, dan catatan hajat. Tanpa login, tanpa iklan, bisa offline." />
+  <meta name="description" content="Aplikasi jadwal sholat, tracker ibadah, dzikir pagi & petang, Surat Al-Waqi'ah, kumpulan doa, tasbih, dan catatan hajat. Sekali bayar Rp49.000, tanpa iklan, tanpa langganan, bisa offline." />
   <meta name="theme-color" content="#F5FAFF" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <script src="../shared/config.js"></script>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nur Planner — ibadah harian & hajatmu, rapi dalam satu genggaman" />
-  <meta property="og:description" content="Jadwal sholat, dzikir pagi & petang, Al-Waqi'ah, doa, tasbih, dan catatan hajat. Gratis, tanpa login, bisa offline." />
+  <meta property="og:description" content="Jadwal sholat, dzikir pagi & petang, Al-Waqi'ah, doa, tasbih, dan catatan hajat. Sekali bayar Rp49.000, tanpa iklan, bisa offline." />
   <meta property="og:image" content="https://nellaast04-design.github.io/nur-planner/promo/img/og.jpg" />
   <meta property="og:url" content="https://nellaast04-design.github.io/nur-planner/promo/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -85,7 +86,7 @@
     .shot p { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
     .hint { text-align: center; color: var(--faint); font-size: 12.5px; margin-top: 8px; }
 
-    /* ---------- Kartu gratis ---------- */
+    /* ---------- Kartu harga ---------- */
     .offer { margin-top: 8px; padding: 28px 22px; border-radius: 28px; background: var(--card); border: 2px solid var(--line);
       box-shadow: 0 24px 40px -30px rgba(54, 153, 229, .6); }
     .offer h2 { font-size: 26px; }
@@ -98,6 +99,9 @@
     .checks li b { color: var(--ink); }
     .ok { width: 26px; height: 26px; border-radius: 50%; background: var(--success); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
     .fine { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+    .fine b { color: var(--ink); }
+    .have { text-align: center; margin-top: 14px; font-size: 15px; color: var(--muted); }
+    .have a { color: var(--primary-strong); font-weight: 800; }
 
     /* ---------- Pasang ---------- */
     .install { display: grid; gap: 14px; margin-top: 22px; }
@@ -140,7 +144,8 @@
         <div class="phone center"><img src="img/beranda.jpg" alt="" loading="eager" /></div>
       </div>
 
-      <a class="btn" href="../">Buka Nur Planner <small>· gratis</small></a>
+      <a class="btn" data-buy href="#harga">Ambil Nur Planner <small>· <span data-price>Rp49.000</span></small></a>
+      <p class="have">Sudah beli? <a href="../aktivasi/">Aktifkan di sini</a></p>
       <div class="chips">
         <span class="chip">🕌 Jadwal sholat 34 kota</span>
         <span class="chip">🌤️ Dzikir pagi &amp; petang</span>
@@ -160,7 +165,7 @@
         <li><span class="x">✕</span><span><b>Lupa sudah sholat atau belum.</b> Apalagi kalau hari sedang padat.</span></li>
         <li><span class="x">✕</span><span><b>Dzikir pagi &amp; petang tercecer.</b> Buka buku, lalu lupa sudah sampai bacaan yang mana.</span></li>
         <li><span class="x">✕</span><span><b>Hajat dan target hidup hanya di kepala.</b> Tidak terlihat sudah sejauh mana ikhtiarnya.</span></li>
-        <li><span class="x">✕</span><span><b>Aplikasi lain ramai iklan dan minta login.</b> Padahal hanya ingin mencatat ibadah dengan tenang.</span></li>
+        <li><span class="x">✕</span><span><b>Aplikasi lain ramai iklan.</b> Padahal hanya ingin mencatat ibadah dengan tenang.</span></li>
       </ul>
       <p class="callout">Kamu fokus beribadah.<br /><span>Pengingat dan catatannya biar Nur Planner yang rapikan.</span></p>
     </div>
@@ -205,10 +210,10 @@
   <!-- PENAWARAN -->
   <section style="padding-top: 8px">
     <div class="wrap">
-      <div class="offer">
-        <h2>Nur Planner, semua fitur</h2>
-        <div class="price"><b>Gratis</b></div>
-        <span class="tag">Tanpa login · tanpa iklan · tanpa langganan</span>
+      <div class="offer" id="harga">
+        <h2>Nur Planner, akses penuh</h2>
+        <div class="price"><span>Rp</span><b data-price-num>49.000</b></div>
+        <span class="tag">Sekali bayar · tanpa langganan · tanpa iklan</span>
         <ul class="checks">
           <li><span class="ok">✓</span><span><b>Jadwal sholat 34 kota</b> atau GPS, metode Kemenag, plus pengingat dan ekspor ke kalender HP</span></li>
           <li><span class="ok">✓</span><span><b>Tracker sholat &amp; amalan sunnah</b>, kalender riwayat, dan rata-rata mingguan</span></li>
@@ -218,9 +223,11 @@
           <li><span class="ok">✓</span><span><b>Goals &amp; hajat</b> dengan progres dan status terkabul</span></li>
           <li><span class="ok">✓</span><span><b>Tasbih digital</b>, mode gelap, dan 3 pilihan warna</span></li>
           <li><span class="ok">✓</span><span><b>Data tetap di HP-mu</b>, bisa di-backup dan dipindah ke HP lain</span></li>
+          <li><span class="ok">✓</span><span><b>Akses di <span data-devices>2</span> perangkat</b>, HP atau laptop</span></li>
         </ul>
-        <a class="btn" href="../">Buka Nur Planner sekarang</a>
-        <p class="fine">Bisa di HP Android, iPhone, maupun laptop. Cukup buka lewat browser, lalu simpan ke layar utama.</p>
+        <a class="btn" data-buy href="#harga">Ambil Nur Planner</a>
+        <p class="fine">Setelah membayar, <b>kode aktivasi dikirim ke email</b> Anda. Pakai email aktif saat memesan. Satu kode untuk <b><span data-devices>2</span> perangkat</b> (HP atau laptop). Produk digital yang sudah dibayar tidak dapat dibatalkan atau di-refund, jadi silakan lihat dulu tampilan aplikasinya di atas.</p>
+        <p class="have" style="margin-top:14px">Sudah punya kode? <a href="../aktivasi/">Aktifkan di sini</a></p>
       </div>
     </div>
   </section>
@@ -247,22 +254,34 @@
     <div class="wrap">
       <h2>Yang sering ditanyakan</h2>
       <div class="faq">
-        <details><summary>Apakah benar gratis?</summary><p>Ya. Semua fitur bisa dipakai tanpa bayar, tanpa langganan, dan tanpa iklan.</p></details>
-        <details><summary>Harus daftar atau login?</summary><p>Tidak. Langsung buka dan pakai. Kamu bisa mengisi nama panggilan di Pengaturan bila mau.</p></details>
+        <details><summary>Ada biaya bulanan?</summary><p>Tidak. Cukup sekali bayar <span data-price>Rp49.000</span>, tanpa langganan dan tanpa iklan. Pembaruan fitur berikutnya ikut didapat.</p></details>
+        <details><summary>Bagaimana cara aksesnya setelah bayar?</summary><p>Mayar mengirim kode aktivasi ke email Anda. Buka halaman Aktivasi, masukkan kodenya sekali, dan Nur Planner langsung terbuka. Tidak perlu membuat akun atau kata sandi.</p></details>
+        <details><summary>Kalau kodenya hilang?</summary><p>Kode ada di email pembelian dari Mayar. Cari email dari Mayar dengan kata "Nur Planner", atau hubungi penjual dengan email yang dipakai saat membeli.</p></details>
         <details><summary>Data saya disimpan di mana?</summary><p>Semua catatan disimpan di perangkatmu sendiri, tidak dikirim ke server. Karena itu, sesekali buat backup lewat Pengaturan → Export Data.</p></details>
-        <details><summary>Kalau ganti HP?</summary><p>Export data di HP lama (file .json), kirim ke HP baru, lalu Import di Pengaturan. Catatanmu kembali seperti semula.</p></details>
+        <details><summary>Kalau ganti HP?</summary><p>Di halaman Aktivasi ada tombol "Reset perangkat" (cukup kode dan email pembelian) agar kode bisa dipakai di HP baru. Untuk memindahkan catatan: Export data di HP lama (file .json), lalu Import di HP baru lewat Pengaturan.</p></details>
         <details><summary>Bisa dipakai tanpa internet?</summary><p>Bisa. Setelah dibuka sekali, aplikasi tersimpan dan tetap berjalan saat offline, termasuk jadwal sholat, dzikir, dan Al-Waqi'ah.</p></details>
         <details><summary>Seberapa akurat jadwal sholatnya?</summary><p>Dihitung dengan parameter yang dipakai Kemenag (Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyat 2 menit). Bisa berbeda 1–2 menit dari jadwal masjid setempat, dan bisa dikoreksi manual di menu Jadwal.</p></details>
         <details><summary>Ada pengingat waktu sholat?</summary><p>Ada pengingat di dalam aplikasi saat aplikasi terbuka. Agar tetap berbunyi saat aplikasi ditutup, tambahkan jadwal ke kalender HP lewat tombol "Simpan ke Kalender HP" di menu Jadwal — alarmnya mengikuti kalender HP.</p></details>
         <details><summary>Teks Arabnya dari mana?</summary><p>Ayat Al-Qur'an dan terjemahannya dari data Kemenag RI. Dzikir pagi &amp; petang dari kitab Hisnul Muslim. Setiap doa mencantumkan sumbernya, dan doa yang bukan lafaz hadits diberi keterangan.</p></details>
         <details><summary>Bisa untuk iPhone dan Android?</summary><p>Bisa keduanya, juga laptop. Nur Planner berjalan di browser dan bisa disimpan ke layar utama seperti aplikasi.</p></details>
-        <details><summary>Boleh saya bagikan ke keluarga dan teman?</summary><p>Tentu, silakan bagikan tautannya. Setiap orang punya catatannya sendiri di HP masing-masing.</p></details>
+        <details><summary>Boleh dipakai berdua?</summary><p>Satu kode bisa dipakai di <span data-devices>2</span> perangkat, misalnya HP dan laptop Anda, atau HP Anda dan pasangan. Setiap perangkat menyimpan catatannya sendiri.</p></details>
       </div>
-      <div style="margin-top: 30px"><a class="btn" href="../">Buka Nur Planner — gratis</a></div>
+      <div style="margin-top: 30px"><a class="btn" data-buy href="#harga">Ambil Nur Planner, <span data-price>Rp49.000</span></a></div>
+      <p class="have">Sudah beli? <a href="../aktivasi/">Aktifkan di sini</a></p>
       <p class="arabic center" style="font-size: 22px; color: var(--primary-strong); margin-top: 28px">اَلَا بِذِكْرِ اللّٰهِ تَطْمَىِٕنُّ الْقُلُوْبُ</p>
       <p class="center sub" style="font-size: 13.5px">"Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram." — QS. Ar-Ra'd: 28</p>
     </div>
   </section>
+
+  <script>
+    (function () {
+      var c = window.NUR_CONFIG || {};
+      document.querySelectorAll('[data-buy]').forEach(function (a) { if (c.buyUrl) a.href = c.buyUrl; });
+      document.querySelectorAll('[data-price]').forEach(function (el) { if (c.price) el.textContent = c.price; });
+      document.querySelectorAll('[data-price-num]').forEach(function (el) { if (c.price) el.textContent = c.price.replace(/^Rp\s?/, ''); });
+      document.querySelectorAll('[data-devices]').forEach(function (el) { if (c.devices) el.textContent = c.devices; });
+    })();
+  </script>
 
   <footer>© 2026 Nur Planner · Plan your goals. Track your ibadah. Keep your heart close to Allah.</footer>
 </body>

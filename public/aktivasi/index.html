@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aktivasi Nur Planner</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F5FAFF" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <script src="../shared/config.js"></script>
+  <style>
+    @font-face { font-family: 'Jakarta'; src: url('../promo/fonts/jakarta.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+    :root { --primary: #3699e5; --primary-strong: #2385d4; --ink: #14243a; --muted: #64748b; --faint: #94a3b8; --soft: #e8f5ff;
+      --line: #c7e3f5; --bg: #f5faff; --card: #fff; --success: #18794e; --success-soft: #e3f6ec; --danger: #c62a2f; --danger-soft: #fdecec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; font-family: 'Jakarta', system-ui, -apple-system, sans-serif; color: var(--ink);
+      background: radial-gradient(120% 60% at 50% 0%, #d6edff 0%, var(--bg) 70%); -webkit-font-smoothing: antialiased; line-height: 1.55; }
+    main { max-width: 440px; margin: 0 auto; padding: 32px 20px calc(40px + env(safe-area-inset-bottom)); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; justify-content: center; }
+    .mark { width: 40px; height: 40px; border-radius: 14px; background: var(--primary); display: grid; place-items: center; box-shadow: 0 8px 18px -8px var(--primary); }
+    h1 { font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; margin: 26px 0 8px; text-align: center; }
+    .lead { text-align: center; color: var(--muted); margin: 0 0 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: 0 24px 40px -32px rgba(54,153,229,.7); }
+    label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+    input { width: 100%; height: 54px; border-radius: 16px; border: 1.5px solid var(--line); background: #fbfdff; padding: 0 16px; font: inherit;
+      font-size: 17px; color: var(--ink); outline: none; }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(54,153,229,.15); }
+    #kode, #rkode { letter-spacing: .06em; font-weight: 700; text-transform: uppercase; }
+    #kode::placeholder, #rkode::placeholder { text-transform: none; letter-spacing: 0; font-weight: 500; }
+    .btn { margin-top: 16px; width: 100%; min-height: 54px; border: 0; border-radius: 18px; background: var(--primary); color: #fff; font: inherit;
+      font-weight: 800; font-size: 16.5px; cursor: pointer; box-shadow: 0 5px 0 var(--primary-strong); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--primary-strong); }
+    .btn[disabled] { opacity: .6; }
+    .btn.secondary { background: var(--soft); color: var(--primary-strong); box-shadow: none; border: 1px solid var(--line); }
+    .msg { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 14.5px; display: none; }
+    .msg.show { display: block; }
+    .msg.err { background: var(--danger-soft); color: var(--danger); }
+    .msg.ok { background: var(--success-soft); color: var(--success); }
+    .msg.info { background: var(--soft); color: var(--primary-strong); }
+    .hint { color: var(--muted); font-size: 13.5px; margin-top: 10px; }
+    .buy { text-align: center; margin-top: 22px; color: var(--muted); font-size: 15px; }
+    .buy a { color: var(--primary-strong); font-weight: 800; }
+    details { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 4px 18px; }
+    summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    details[open] { padding-bottom: 18px; }
+    .gap { height: 12px; }
+    ul.dev { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4A7 7 0 0 1 15.5 3.5Z" fill="#fff"/><path d="m18 6 .6 1.4L20 8l-1.4.6L18 10l-.6-1.4L16 8l1.4-.6L18 6Z" fill="#fff"/></svg></span>
+      Nur Planner
+    </div>
+    <h1>Aktifkan Nur Planner</h1>
+    <p class="lead">Masukkan kode aktivasi yang dikirim Mayar ke email Anda setelah pembayaran.</p>
+
+    <div id="notice" class="msg info"></div>
+
+    <form id="form" class="card" autocomplete="off">
+      <label for="kode">Kode aktivasi</label>
+      <input id="kode" name="kode" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="Contoh: AB12CD34EF" required />
+      <p class="hint">Satu kode bisa dipakai di <span data-devices>2</span> perangkat (HP atau laptop).</p>
+      <button class="btn" id="go" type="submit">Aktifkan</button>
+      <div id="msg" class="msg" role="status"></div>
+      <ul id="devlist" class="dev"></ul>
+    </form>
+
+    <p class="buy">Belum punya kode? <a id="buy" href="#">Beli Nur Planner <span data-price>Rp49.000</span></a></p>
+
+    <details id="reset">
+      <summary>Ganti HP / perangkat sudah penuh?</summary>
+      <p class="hint" style="margin-top:0">Lepaskan semua perangkat yang terdaftar untuk kode ini, lalu aktifkan lagi di perangkat yang sekarang. Bisa sekali dalam 7 hari.</p>
+      <form id="resetForm">
+        <label for="rkode">Kode aktivasi</label>
+        <input id="rkode" required spellcheck="false" autocapitalize="characters" />
+        <div class="gap"></div>
+        <label for="remail">Email saat membeli</label>
+        <input id="remail" type="email" required autocomplete="email" />
+        <button class="btn secondary" type="submit">Reset perangkat</button>
+        <div id="rmsg" class="msg" role="status"></div>
+      </form>
+    </details>
+
+    <details>
+      <summary>Pindah dari versi lama?</summary>
+      <p class="hint" style="margin-top:0">Catatan dari alamat lama tidak ikut pindah otomatis. Buka alamat lama (nellaast04-design.github.io/nur-planner) di HP yang sama, ketuk <b>Simpan backup data</b>, lalu setelah aktivasi buka <b>Pengaturan → Import Data</b> dan pilih file backup tersebut.</p>
+    </details>
+  </main>
+
+  <script>
+    (function () {
+      var cfg = window.NUR_CONFIG || {};
+      document.getElementById('buy').href = cfg.buyUrl || '../promo/';
+      document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = cfg.price || el.textContent; });
+      document.querySelectorAll('[data-devices]').forEach(function (el) { el.textContent = cfg.devices || el.textContent; });
+
+      var KEY = 'nur-planner:device-id';
+      var deviceId = localStorage.getItem(KEY);
+      if (!deviceId || !/^[A-Za-z0-9-]{16,64}$/.test(deviceId)) {
+        deviceId = (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)));
+        localStorage.setItem(KEY, deviceId);
+      }
+
+      var reasons = {
+        'device-removed': 'Perangkat ini sudah dilepas dari kode Anda. Aktifkan lagi dengan kode yang sama.',
+        'revoked': 'Kode untuk perangkat ini sudah tidak aktif. Hubungi penjual bila ini keliru.',
+        'unknown-license': 'Silakan aktifkan ulang perangkat ini.'
+      };
+      var alasan = new URLSearchParams(location.search).get('alasan');
+      if (alasan && reasons[alasan]) show(document.getElementById('notice'), 'info', reasons[alasan]);
+
+      function show(el, tone, text) { el.className = 'msg show ' + tone; el.textContent = text; }
+
+      async function post(url, data) {
+        var res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), credentials: 'same-origin' });
+        var body = await res.json().catch(function () { return { ok: false, pesan: 'Terjadi kesalahan (' + res.status + '). Coba lagi.' }; });
+        return body;
+      }
+
+      var form = document.getElementById('form');
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('go'), msg = document.getElementById('msg'), list = document.getElementById('devlist');
+        list.innerHTML = '';
+        btn.disabled = true; btn.textContent = 'Memeriksa kode…';
+        try {
+          var r = await post('../api/aktivasi', { kode: document.getElementById('kode').value, deviceId: deviceId });
+          if (r.ok) {
+            show(msg, 'ok', 'Alhamdulillah, berhasil! ' + (r.nama ? 'Selamat datang, ' + r.nama + '. ' : '') + 'Perangkat terpakai ' + r.terpakai + ' dari ' + r.batas + '. Membuka aplikasi…');
+            setTimeout(function () { location.href = '../'; }, 1200);
+            return;
+          }
+          show(msg, 'err', r.pesan || 'Kode tidak bisa diaktifkan.');
+          if (r.penuh) {
+            (r.perangkat || []).forEach(function (d) {
+              var li = document.createElement('li');
+              li.textContent = d.label + ' — sejak ' + new Date(d.at).toLocaleDateString('id-ID');
+              list.appendChild(li);
+            });
+            document.getElementById('reset').open = true;
+            document.getElementById('rkode').value = document.getElementById('kode').value;
+          }
+        } catch (err) {
+          show(msg, 'err', 'Tidak ada koneksi internet. Aktivasi butuh internet sekali saja.');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Aktifkan';
+        }
+      });
+
+      document.getElementById('resetForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('rmsg');
+        try {
+          var r = await post('../api/reset-perangkat', { kode: document.getElementById('rkode').value, email: document.getElementById('remail').value });
+          show(msg, r.ok ? 'ok' : 'err', r.pesan || (r.ok ? 'Berhasil.' : 'Gagal.'));
+          if (r.ok) document.getElementById('kode').value = document.getElementById('rkode').value;
+        } catch (err) {
+          show(msg, 'err', 'Tidak ada koneksi internet.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
