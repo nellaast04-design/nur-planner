@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nur Planner — Jadwal sholat, dzikir & catatan ibadah harian</title>
+  <meta name="description" content="Aplikasi gratis untuk jadwal sholat, tracker ibadah, dzikir pagi & petang, Surat Al-Waqi'ah, kumpulan doa, tasbih, dan catatan hajat. Tanpa login, tanpa iklan, bisa offline." />
+  <meta name="theme-color" content="#F5FAFF" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nur Planner — ibadah harian & hajatmu, rapi dalam satu genggaman" />
+  <meta property="og:description" content="Jadwal sholat, dzikir pagi & petang, Al-Waqi'ah, doa, tasbih, dan catatan hajat. Gratis, tanpa login, bisa offline." />
+  <meta property="og:image" content="https://nellaast04-design.github.io/nur-planner/promo/img/og.jpg" />
+  <meta property="og:url" content="https://nellaast04-design.github.io/nur-planner/promo/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    @font-face { font-family: 'Jakarta'; src: url('fonts/jakarta.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: 'Amiri'; src: url('fonts/amiri.woff2') format('woff2'); font-display: swap; }
+    :root {
+      --primary: #3699e5; --primary-strong: #2385d4; --ink: #14243a; --muted: #64748b; --faint: #94a3b8;
+      --soft: #e8f5ff; --line: #c7e3f5; --bg: #f5faff; --card: #ffffff; --success: #22a06b; --success-soft: #e3f6ec;
+      --danger: #e5484d; --danger-soft: #fdecec; --dark: #14243a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: 'Jakarta', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--bg);
+      line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 56px 0; }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
+    h2 { font-size: clamp(26px, 7vw, 32px); font-weight: 800; }
+    p { margin: 0; }
+    .arabic { font-family: 'Amiri', serif; direction: rtl; }
+
+    /* ---------- Hero ---------- */
+    .hero { background: radial-gradient(120% 70% at 50% 0%, #d6edff 0%, #eaf6ff 45%, var(--bg) 100%); padding: 28px 0 40px; overflow: hidden; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; font-size: 17px; }
+    .brand-mark { width: 40px; height: 40px; border-radius: 14px; background: var(--primary); display: grid; place-items: center;
+      box-shadow: 0 8px 18px -8px var(--primary); }
+    .hero h1 { margin-top: 26px; text-align: center; font-size: clamp(32px, 9.6vw, 46px); font-weight: 800; }
+    .hero h1 em { font-style: normal; color: var(--primary); }
+    .hero .lead { margin: 16px auto 0; max-width: 440px; text-align: center; font-size: 16.5px; color: var(--muted); }
+    .bismillah { text-align: center; font-size: 22px; color: var(--primary-strong); margin-top: 18px; }
+
+    .phones { position: relative; height: 470px; margin: 34px auto 6px; max-width: 420px; }
+    .phone { position: absolute; top: 30px; width: 190px; aspect-ratio: 390 / 844; border-radius: 30px; background: #0f1c2e; padding: 6px;
+      box-shadow: 0 30px 50px -24px rgba(20, 36, 58, 0.45); }
+    .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px; display: block; }
+    .phone.center { left: 50%; top: 0; width: 214px; transform: translateX(-50%); z-index: 3; }
+    .phone.left { left: 0; transform: rotate(-8deg); z-index: 1; }
+    .phone.right { right: 0; transform: rotate(8deg); z-index: 2; }
+
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 58px; padding: 14px 20px;
+      border-radius: 20px; background: var(--primary); color: #fff; font-weight: 800; font-size: 17px; text-decoration: none; text-align: center;
+      box-shadow: 0 6px 0 var(--primary-strong), 0 16px 28px -14px var(--primary); transition: transform .12s, box-shadow .12s; }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--primary-strong); }
+    .btn small { font-weight: 600; opacity: .85; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+    .chip { padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--primary-strong); }
+
+    /* ---------- Masalah ---------- */
+    .problems { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; }
+    .problems li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; font-size: 16px; color: var(--muted); }
+    .problems li b { color: var(--ink); }
+    .x { width: 30px; height: 30px; border-radius: 50%; background: var(--danger-soft); color: var(--danger); display: grid; place-items: center; font-weight: 800; }
+    .callout { margin-top: 30px; padding: 26px 22px; border-radius: 24px; background: var(--dark); color: #fff; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.45; }
+    .callout span { color: #8fcaf5; }
+
+    /* ---------- Langkah ---------- */
+    .steps { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 22px; }
+    .steps li { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start; }
+    .num { width: 46px; height: 46px; border-radius: 50%; background: var(--soft); border: 1px solid var(--line); color: var(--primary-strong);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+    .steps h3 { font-size: 17px; font-weight: 800; margin-top: 2px; }
+    .steps p { color: var(--muted); font-size: 15px; margin-top: 3px; }
+
+    /* ---------- Galeri fitur ---------- */
+    .gallery { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 26px 20px 8px; margin: 0 -20px;
+      scrollbar-width: none; }
+    .gallery::-webkit-scrollbar { display: none; }
+    .shot { flex: 0 0 200px; scroll-snap-align: center; }
+    .shot .phone { position: static; width: 100%; transform: none; }
+    .shot h3 { font-size: 15.5px; font-weight: 800; margin-top: 14px; }
+    .shot p { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+    .hint { text-align: center; color: var(--faint); font-size: 12.5px; margin-top: 8px; }
+
+    /* ---------- Kartu gratis ---------- */
+    .offer { margin-top: 8px; padding: 28px 22px; border-radius: 28px; background: var(--card); border: 2px solid var(--line);
+      box-shadow: 0 24px 40px -30px rgba(54, 153, 229, .6); }
+    .offer h2 { font-size: 26px; }
+    .price { display: flex; align-items: flex-start; gap: 6px; margin-top: 14px; color: var(--primary-strong); }
+    .price b { font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+    .price span { font-weight: 800; font-size: 18px; margin-top: 8px; }
+    .tag { display: inline-block; margin-top: 14px; padding: 8px 14px; border-radius: 12px; background: var(--success-soft); color: #18794e; font-weight: 700; font-size: 14px; }
+    .checks { list-style: none; padding: 0; margin: 22px 0 26px; display: grid; gap: 14px; }
+    .checks li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 15.5px; color: var(--muted); }
+    .checks li b { color: var(--ink); }
+    .ok { width: 26px; height: 26px; border-radius: 50%; background: var(--success); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+    .fine { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+
+    /* ---------- Pasang ---------- */
+    .install { display: grid; gap: 14px; margin-top: 22px; }
+    .install div { padding: 18px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+    .install h3 { font-size: 16px; font-weight: 800; }
+    .install ol { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
+    .install b { color: var(--ink); }
+
+    /* ---------- FAQ ---------- */
+    .faq { margin-top: 18px; border-top: 1px solid var(--line); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 18px 2px; font-weight: 700; font-size: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; color: var(--primary); font-size: 24px; line-height: 1; font-weight: 600; transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { padding: 0 2px 18px; color: var(--muted); font-size: 15px; }
+
+    footer { padding: 26px 0 calc(34px + env(safe-area-inset-bottom)); text-align: center; color: var(--faint); font-size: 13px; }
+    .divider { border: 0; border-top: 2px dashed var(--line); margin: 0; }
+    .center { text-align: center; }
+    .sub { color: var(--muted); margin-top: 10px; font-size: 15.5px; }
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4A7 7 0 0 1 15.5 3.5Z" fill="#fff"/><path d="m18 6 .6 1.4L20 8l-1.4.6L18 10l-.6-1.4L16 8l1.4-.6L18 6Z" fill="#fff"/></svg>
+        </span>
+        Nur Planner
+      </div>
+      <h1>Ibadah harian &amp; hajatmu, <em>rapi dalam satu genggaman</em></h1>
+      <p class="lead">Jadwal sholat, centang ibadah, dzikir pagi &amp; petang, Surat Al-Waqi'ah, kumpulan doa, tasbih, sampai catatan hajat — semuanya di satu aplikasi.</p>
+
+      <div class="phones" aria-hidden="true">
+        <div class="phone left"><img src="img/ibadah.jpg" alt="" loading="eager" /></div>
+        <div class="phone right"><img src="img/dzikir.jpg" alt="" loading="eager" /></div>
+        <div class="phone center"><img src="img/beranda.jpg" alt="" loading="eager" /></div>
+      </div>
+
+      <a class="btn" href="../">Buka Nur Planner <small>· gratis</small></a>
+      <div class="chips">
+        <span class="chip">🕌 Jadwal sholat 34 kota</span>
+        <span class="chip">🌤️ Dzikir pagi &amp; petang</span>
+        <span class="chip">📖 Al-Waqi'ah 96 ayat</span>
+        <span class="chip">📶 Bisa offline</span>
+      </div>
+    </div>
+  </header>
+
+  <hr class="divider" />
+
+  <!-- MASALAH -->
+  <section>
+    <div class="wrap">
+      <h2>Ingin istiqamah, tapi sering terlewat?</h2>
+      <ul class="problems">
+        <li><span class="x">✕</span><span><b>Lupa sudah sholat atau belum.</b> Apalagi kalau hari sedang padat.</span></li>
+        <li><span class="x">✕</span><span><b>Dzikir pagi &amp; petang tercecer.</b> Buka buku, lalu lupa sudah sampai bacaan yang mana.</span></li>
+        <li><span class="x">✕</span><span><b>Hajat dan target hidup hanya di kepala.</b> Tidak terlihat sudah sejauh mana ikhtiarnya.</span></li>
+        <li><span class="x">✕</span><span><b>Aplikasi lain ramai iklan dan minta login.</b> Padahal hanya ingin mencatat ibadah dengan tenang.</span></li>
+      </ul>
+      <p class="callout">Kamu fokus beribadah.<br /><span>Pengingat dan catatannya biar Nur Planner yang rapikan.</span></p>
+    </div>
+  </section>
+
+  <!-- LANGKAH -->
+  <section style="padding-top: 8px">
+    <div class="wrap">
+      <h2>Mulai dalam 1 menit</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><div><h3>Buka &amp; simpan ke layar utama</h3><p>Tampil seperti aplikasi biasa, tanpa perlu Play Store atau App Store.</p></div></li>
+        <li><span class="num">2</span><div><h3>Pilih kotamu</h3><p>Jadwal sholat dihitung otomatis, atau pakai GPS. Bisa simpan beberapa kota favorit.</p></div></li>
+        <li><span class="num">3</span><div><h3>Centang setiap hari</h3><p>Sholat, amalan sunnah, dan dzikir tercatat. Lihat riwayat dan rata-rata mingguanmu.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- GALERI FITUR -->
+  <section style="padding-top: 8px">
+    <div class="wrap">
+      <h2>Lengkap untuk keseharian muslim</h2>
+      <div class="gallery">
+        <div class="shot"><div class="phone"><img src="img/jadwal.jpg" alt="Halaman jadwal sholat" loading="lazy" /></div>
+          <h3>🕐 Jadwal Sholat</h3><p>Imsak sampai Isya, hitung mundur, ekspor ke kalender HP.</p></div>
+        <div class="shot"><div class="phone"><img src="img/ibadah.jpg" alt="Halaman tracker ibadah" loading="lazy" /></div>
+          <h3>🕌 Tracker Ibadah</h3><p>Sholat 5 waktu dan amalan sunnah dengan target harian.</p></div>
+        <div class="shot"><div class="phone"><img src="img/dzikir.jpg" alt="Halaman dzikir pagi dan petang" loading="lazy" /></div>
+          <h3>🌤️ Dzikir Pagi &amp; Petang</h3><p>Arab, latin, terjemahan, dan hitungan per bacaan.</p></div>
+        <div class="shot"><div class="phone"><img src="img/waqiah.jpg" alt="Halaman Surat Al-Waqi'ah" loading="lazy" /></div>
+          <h3>📖 Surat Al-Waqi'ah</h3><p>96 ayat dengan terjemahan Kemenag dan penanda terakhir dibaca.</p></div>
+        <div class="shot"><div class="phone"><img src="img/doa.jpg" alt="Halaman kumpulan doa" loading="lazy" /></div>
+          <h3>🤲 Kumpulan Doa</h3><p>Doa rezeki, ketenangan, Dhuha, Tahajud — tambah doamu sendiri.</p></div>
+        <div class="shot"><div class="phone"><img src="img/goals.jpg" alt="Halaman goals dan hajat" loading="lazy" /></div>
+          <h3>🎯 Goals &amp; Hajat</h3><p>Catat hajat, progres ikhtiar, dan yang sudah terkabul.</p></div>
+        <div class="shot"><div class="phone"><img src="img/tasbih.jpg" alt="Halaman tasbih digital" loading="lazy" /></div>
+          <h3>📿 Tasbih Digital</h3><p>Target 33, 99, 100, atau 1000, getar, dan riwayat harian.</p></div>
+      </div>
+      <p class="hint">← geser untuk melihat fitur lainnya →</p>
+    </div>
+  </section>
+
+  <!-- PENAWARAN -->
+  <section style="padding-top: 8px">
+    <div class="wrap">
+      <div class="offer">
+        <h2>Nur Planner, semua fitur</h2>
+        <div class="price"><b>Gratis</b></div>
+        <span class="tag">Tanpa login · tanpa iklan · tanpa langganan</span>
+        <ul class="checks">
+          <li><span class="ok">✓</span><span><b>Jadwal sholat 34 kota</b> atau GPS, metode Kemenag, plus pengingat dan ekspor ke kalender HP</span></li>
+          <li><span class="ok">✓</span><span><b>Tracker sholat &amp; amalan sunnah</b>, kalender riwayat, dan rata-rata mingguan</span></li>
+          <li><span class="ok">✓</span><span><b>Dzikir pagi &amp; petang</b> dari Hisnul Muslim, lengkap dengan hitungan</span></li>
+          <li><span class="ok">✓</span><span><b>Surat Al-Waqi'ah</b> dengan teks dan terjemahan Kemenag RI</span></li>
+          <li><span class="ok">✓</span><span><b>17 doa pilihan</b> dengan sumbernya, termasuk doa Dhuha &amp; Tahajud</span></li>
+          <li><span class="ok">✓</span><span><b>Goals &amp; hajat</b> dengan progres dan status terkabul</span></li>
+          <li><span class="ok">✓</span><span><b>Tasbih digital</b>, mode gelap, dan 3 pilihan warna</span></li>
+          <li><span class="ok">✓</span><span><b>Data tetap di HP-mu</b>, bisa di-backup dan dipindah ke HP lain</span></li>
+        </ul>
+        <a class="btn" href="../">Buka Nur Planner sekarang</a>
+        <p class="fine">Bisa di HP Android, iPhone, maupun laptop. Cukup buka lewat browser, lalu simpan ke layar utama.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASANG DI HP -->
+  <section style="padding-top: 8px">
+    <div class="wrap">
+      <h2>Pasang di HP seperti aplikasi</h2>
+      <div class="install">
+        <div>
+          <h3>📱 Android (Chrome)</h3>
+          <ol><li>Buka Nur Planner di <b>Chrome</b>.</li><li>Ketuk menu <b>⋮</b> di kanan atas.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li></ol>
+        </div>
+        <div>
+          <h3>🍎 iPhone (Safari)</h3>
+          <ol><li>Buka Nur Planner di <b>Safari</b>.</li><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>.</li></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top: 8px">
+    <div class="wrap">
+      <h2>Yang sering ditanyakan</h2>
+      <div class="faq">
+        <details><summary>Apakah benar gratis?</summary><p>Ya. Semua fitur bisa dipakai tanpa bayar, tanpa langganan, dan tanpa iklan.</p></details>
+        <details><summary>Harus daftar atau login?</summary><p>Tidak. Langsung buka dan pakai. Kamu bisa mengisi nama panggilan di Pengaturan bila mau.</p></details>
+        <details><summary>Data saya disimpan di mana?</summary><p>Semua catatan disimpan di perangkatmu sendiri, tidak dikirim ke server. Karena itu, sesekali buat backup lewat Pengaturan → Export Data.</p></details>
+        <details><summary>Kalau ganti HP?</summary><p>Export data di HP lama (file .json), kirim ke HP baru, lalu Import di Pengaturan. Catatanmu kembali seperti semula.</p></details>
+        <details><summary>Bisa dipakai tanpa internet?</summary><p>Bisa. Setelah dibuka sekali, aplikasi tersimpan dan tetap berjalan saat offline, termasuk jadwal sholat, dzikir, dan Al-Waqi'ah.</p></details>
+        <details><summary>Seberapa akurat jadwal sholatnya?</summary><p>Dihitung dengan parameter yang dipakai Kemenag (Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyat 2 menit). Bisa berbeda 1–2 menit dari jadwal masjid setempat, dan bisa dikoreksi manual di menu Jadwal.</p></details>
+        <details><summary>Ada pengingat waktu sholat?</summary><p>Ada pengingat di dalam aplikasi saat aplikasi terbuka. Agar tetap berbunyi saat aplikasi ditutup, tambahkan jadwal ke kalender HP lewat tombol "Simpan ke Kalender HP" di menu Jadwal — alarmnya mengikuti kalender HP.</p></details>
+        <details><summary>Teks Arabnya dari mana?</summary><p>Ayat Al-Qur'an dan terjemahannya dari data Kemenag RI. Dzikir pagi &amp; petang dari kitab Hisnul Muslim. Setiap doa mencantumkan sumbernya, dan doa yang bukan lafaz hadits diberi keterangan.</p></details>
+        <details><summary>Bisa untuk iPhone dan Android?</summary><p>Bisa keduanya, juga laptop. Nur Planner berjalan di browser dan bisa disimpan ke layar utama seperti aplikasi.</p></details>
+        <details><summary>Boleh saya bagikan ke keluarga dan teman?</summary><p>Tentu, silakan bagikan tautannya. Setiap orang punya catatannya sendiri di HP masing-masing.</p></details>
+      </div>
+      <div style="margin-top: 30px"><a class="btn" href="../">Buka Nur Planner — gratis</a></div>
+      <p class="arabic center" style="font-size: 22px; color: var(--primary-strong); margin-top: 28px">اَلَا بِذِكْرِ اللّٰهِ تَطْمَىِٕنُّ الْقُلُوْبُ</p>
+      <p class="center sub" style="font-size: 13.5px">"Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram." — QS. Ar-Ra'd: 28</p>
+    </div>
+  </section>
+
+  <footer>© 2026 Nur Planner · Plan your goals. Track your ibadah. Keep your heart close to Allah.</footer>
+</body>
+</html>

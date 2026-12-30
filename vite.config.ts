@@ -11,7 +11,12 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Halaman promosi berdiri sendiri: jangan di-cache dan jangan diarahkan ke aplikasi.
+        globIgnores: ['promo/**'],
+        navigateFallbackDenylist: [/\/promo\//],
+      },
       manifest: {
         name: 'Nur Planner — Islamic Life Planner',
         short_name: 'Nur Planner',
