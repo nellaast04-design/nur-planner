@@ -1,4 +1,6 @@
-import type { AppData, DailyWorship, Goal, Practice, PrayerId } from '../types';
+import type { AppData, DailyWorship, Goal, Practice, PrayerId, PrayerSettings } from '../types';
+import { DEFAULT_SAVED_LOCATIONS } from './locations';
+import { DEFAULT_ADJUSTMENTS } from '../utils/prayerTimes';
 import { createDefaultDuas } from './defaultDuas';
 import { PRAYERS } from './constants';
 import { addDays, todayKey } from '../utils/date';
@@ -80,6 +82,31 @@ export function createDemoWorship(practices: Practice[]): Record<string, DailyWo
   return out;
 }
 
+export function createDefaultPrayerSettings(): PrayerSettings {
+  return {
+    locationId: DEFAULT_SAVED_LOCATIONS[0],
+    savedIds: [...DEFAULT_SAVED_LOCATIONS],
+    adjustments: { ...DEFAULT_ADJUSTMENTS },
+    imsakOffset: 10,
+    notify: false,
+    notifyBefore: 10,
+    calendarBefore: 10,
+  };
+}
+
+/** Lengkapi pengaturan jadwal sholat dari data lama/backup yang belum punya field baru. */
+export function normalizePrayerSettings(raw: unknown): PrayerSettings {
+  const base = createDefaultPrayerSettings();
+  if (!raw || typeof raw !== 'object') return base;
+  const r = raw as Partial<PrayerSettings>;
+  return {
+    ...base,
+    ...r,
+    savedIds: Array.isArray(r.savedIds) ? r.savedIds : base.savedIds,
+    adjustments: { ...base.adjustments, ...(r.adjustments ?? {}) },
+  };
+}
+
 export function createDefaultData(withDemo = true): AppData {
   const practices = createDefaultPractices();
   return {
@@ -89,6 +116,13 @@ export function createDefaultData(withDemo = true): AppData {
     worship: withDemo ? createDemoWorship(practices) : {},
     duas: createDefaultDuas(),
     tasbih: { label: 'Subhanallah', count: 0, target: 33, log: {} },
-    settings: { name: '', mode: 'light', accent: 'blue', language: 'id', vibration: true },
+    settings: {
+      name: '',
+      mode: 'light',
+      accent: 'blue',
+      language: 'id',
+      vibration: true,
+      prayer: createDefaultPrayerSettings(),
+    },
   };
 }

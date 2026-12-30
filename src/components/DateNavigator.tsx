@@ -5,13 +5,15 @@ import { addDays, formatShort, todayKey } from '../utils/date';
 interface DateNavigatorProps {
   date: string;
   onChange: (date: string) => void;
+  /** izinkan memilih tanggal setelah hari ini */
+  allowFuture?: boolean;
 }
 
 /** Navigasi tanggal "<  28/11/2026  >" bergaya referensi. */
-export function DateNavigator({ date, onChange }: DateNavigatorProps) {
+export function DateNavigator({ date, onChange, allowFuture }: DateNavigatorProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const today = todayKey();
-  const atToday = date >= today;
+  const atToday = !allowFuture && date >= today;
 
   return (
     <div className="flex items-center gap-1 rounded-[20px] border border-line bg-soft p-1.5">
@@ -31,9 +33,9 @@ export function DateNavigator({ date, onChange }: DateNavigatorProps) {
           ref={inputRef}
           type="date"
           aria-label="Pilih tanggal"
-          max={today}
+          max={allowFuture ? undefined : today}
           value={date}
-          onChange={(e) => e.target.value && onChange(e.target.value > today ? today : e.target.value)}
+          onChange={(e) => e.target.value && onChange(!allowFuture && e.target.value > today ? today : e.target.value)}
           onClick={() => inputRef.current?.showPicker?.()}
           className="absolute inset-0 cursor-pointer opacity-0"
         />

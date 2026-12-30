@@ -3,9 +3,11 @@ import { useEffect } from 'react';
 import { BottomNavigation } from './BottomNavigation';
 import { Sidebar } from './Sidebar';
 import { Toaster } from './ui';
+import { usePrayerReminder } from '../hooks/usePrayerReminder';
 
 export function Layout() {
   const { pathname } = useLocation();
+  usePrayerReminder();
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [pathname]);

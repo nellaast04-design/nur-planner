@@ -8,10 +8,11 @@ import type {
   GoalStatus,
   Practice,
   PrayerId,
+  PrayerSettings,
   Settings,
   TasbihState,
 } from '../types';
-import { createDefaultData } from '../data/defaults';
+import { createDefaultData, normalizePrayerSettings } from '../data/defaults';
 import { STORAGE_KEY, uid } from '../utils/storage';
 import { clamp } from '../utils/calculations';
 import { todayKey } from '../utils/date';
@@ -50,6 +51,7 @@ interface Actions {
   tasbihReset: () => void;
   // settings & data
   updateSettings: (patch: Partial<Settings>) => void;
+  updatePrayerSettings: (patch: Partial<PrayerSettings>) => void;
   replaceAll: (data: AppData) => void;
   resetAll: (withDemo: boolean) => void;
 }
@@ -214,6 +216,8 @@ export const useAppStore = create<AppState>()(
 
         // ===== Settings & data =====
         updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
+        updatePrayerSettings: (patch) =>
+          set((s) => ({ settings: { ...s.settings, prayer: { ...s.settings.prayer, ...patch } } })),
         replaceAll: (data) => set(() => ({ ...data })),
         resetAll: (withDemo) =>
           set((s) => {
@@ -227,6 +231,19 @@ export const useAppStore = create<AppState>()(
       name: STORAGE_KEY,
       version: 1,
       storage: createJSONStorage(() => localStorage),
+      // Gabung dalam (deep) agar field baru di settings tetap ada untuk data lama
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<AppData>;
+        return {
+          ...current,
+          ...p,
+          settings: {
+            ...current.settings,
+            ...(p.settings ?? {}),
+            prayer: normalizePrayerSettings(p.settings?.prayer),
+          },
+        };
+      },
       partialize: (s): AppData => ({
         version: s.version,
         goals: s.goals,

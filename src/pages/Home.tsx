@@ -7,6 +7,7 @@ import { useGoals } from '../hooks/useGoals';
 import { PRAYERS, DUA_CATEGORIES } from '../data/constants';
 import { LogoMark } from '../components/Logo';
 import { WeekChart } from '../components/WeekChart';
+import { NextPrayerCard } from '../components/NextPrayerCard';
 import { ProgressBar, cn } from '../components/ui';
 import { formatHijri, formatLong, greeting, todayKey } from '../utils/date';
 import { weekAverage } from '../utils/calculations';
@@ -90,6 +91,8 @@ export default function Home() {
           <Settings size={20} />
         </Link>
       </header>
+
+      <NextPrayerCard />
 
       {/* Kartu hari ini */}
       <section className="card overflow-hidden">

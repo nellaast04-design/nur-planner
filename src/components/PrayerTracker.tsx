@@ -1,13 +1,17 @@
 import type { DailyWorship, PrayerId } from '../types';
+import { usePrayerTimes } from '../hooks/usePrayerTimes';
+import { formatTime } from '../utils/prayerTimes';
 import { PRAYERS } from '../data/constants';
 import { Checkbox, cn } from './ui';
 
 interface PrayerTrackerProps {
+  date: string;
   day: DailyWorship | undefined;
   onToggle: (id: PrayerId) => void;
 }
 
-export function PrayerTracker({ day, onToggle }: PrayerTrackerProps) {
+export function PrayerTracker({ date, day, onToggle }: PrayerTrackerProps) {
+  const { times, location } = usePrayerTimes(date);
   return (
     <ul className="grid gap-1">
       {PRAYERS.map((p) => {
@@ -23,7 +27,9 @@ export function PrayerTracker({ day, onToggle }: PrayerTrackerProps) {
               <span className={cn('flex-1 text-[17px] font-bold transition-colors', done ? 'text-ink' : 'text-ink/80')}>
                 {p.name}
               </span>
-              <span className="text-[12px] font-medium text-faint">{p.time}</span>
+              <span className="text-[13px] font-semibold text-muted tabular-nums" title={p.time}>
+                {formatTime(times[p.id], location.tz)}
+              </span>
             </div>
           </li>
         );

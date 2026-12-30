@@ -85,11 +85,15 @@ export default function Worship() {
         <div className="mt-6">
           <div className="mb-1 flex items-center justify-between">
             <h2 className="text-[13px] font-bold tracking-[0.1em] text-muted uppercase">Shalat Wajib</h2>
+            <Link to="/jadwal" className="ml-auto mr-3 text-[12.5px] font-semibold text-primary">
+              🕐 Jadwal
+            </Link>
             <span className="text-[13px] font-semibold text-primary-ink">
               {stats.prayerDone}/{stats.prayerTotal}
             </span>
           </div>
           <PrayerTracker
+            date={date}
             day={day}
             onToggle={(id) => {
               const done = togglePrayer(date, id);

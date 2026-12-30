@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { CircleDot } from 'lucide-react';
+import { CircleDot, Clock } from 'lucide-react';
 import { NAV_ITEMS } from './navItems';
 import { Logo } from './Logo';
 import { cn } from './ui';
@@ -10,7 +10,13 @@ export function Sidebar() {
     <aside className="sticky top-0 hidden h-dvh w-[260px] shrink-0 flex-col border-r border-line bg-card/70 px-5 py-6 backdrop-blur lg:flex">
       <Logo />
       <nav aria-label="Navigasi utama" className="mt-8 flex flex-col gap-1">
-        {[...NAV_ITEMS.slice(0, 4), { to: '/tasbih', label: 'Tasbih', icon: CircleDot }, NAV_ITEMS[4]].map(
+        {[
+          NAV_ITEMS[0],
+          { to: '/jadwal', label: 'Jadwal Sholat', icon: Clock },
+          ...NAV_ITEMS.slice(1, 4),
+          { to: '/tasbih', label: 'Tasbih', icon: CircleDot },
+          NAV_ITEMS[4],
+        ].map(
           ({ to, label, icon: Icon }) => (
             <NavLink
               key={to}

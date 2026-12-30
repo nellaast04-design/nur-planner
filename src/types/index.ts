@@ -108,12 +108,45 @@ export interface TasbihState {
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type Accent = 'blue' | 'teal' | 'lavender';
 
+// ===== Jadwal sholat =====
+export type TimeKey = 'imsak' | 'subuh' | 'terbit' | 'dzuhur' | 'ashar' | 'maghrib' | 'isya';
+
+export interface PrayerLocation {
+  id: string;
+  name: string;
+  region: string;
+  lat: number;
+  lng: number;
+  /** IANA timezone, mis. Asia/Jakarta */
+  tz: string;
+}
+
+export interface PrayerSettings {
+  /** lokasi aktif */
+  locationId: string;
+  /** lokasi favorit yang tampil sebagai pilihan cepat */
+  savedIds: string[];
+  /** lokasi dari GPS */
+  gps?: PrayerLocation;
+  /** koreksi menit per waktu (ihtiyat) */
+  adjustments: Record<TimeKey, number>;
+  /** menit sebelum Subuh untuk Imsak */
+  imsakOffset: number;
+  /** notifikasi saat aplikasi terbuka */
+  notify: boolean;
+  /** menit sebelum waktu sholat untuk notifikasi (0 = tepat waktu) */
+  notifyBefore: number;
+  /** menit sebelum waktu sholat untuk alarm kalender */
+  calendarBefore: number;
+}
+
 export interface Settings {
   name: string;
   mode: ThemeMode;
   accent: Accent;
   language: 'id';
   vibration: boolean;
+  prayer: PrayerSettings;
 }
 
 export interface AppData {

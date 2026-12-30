@@ -1,25 +1,32 @@
 import type { AppData } from '../types';
-import { DATA_VERSION, createDefaultData } from '../data/defaults';
+import { DATA_VERSION, createDefaultData, normalizePrayerSettings } from '../data/defaults';
 
 export const STORAGE_KEY = 'nur-planner:data';
 
 export const uid = (prefix = 'id') =>
   `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
-/** Unduh data aplikasi sebagai file JSON. */
-export function exportJson(data: AppData): void {
-  const blob = new Blob([JSON.stringify({ app: 'nur-planner', exportedAt: new Date().toISOString(), data }, null, 2)], {
-    type: 'application/json',
-  });
+/** Unduh teks sebagai file. */
+export function downloadFile(filename: string, content: string, mime: string): void {
+  const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const stamp = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `nur-planner-backup-${stamp}.json`;
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/** Unduh data aplikasi sebagai file JSON. */
+export function exportJson(data: AppData): void {
+  const stamp = new Date().toISOString().slice(0, 10);
+  downloadFile(
+    `nur-planner-backup-${stamp}.json`,
+    JSON.stringify({ app: 'nur-planner', exportedAt: new Date().toISOString(), data }, null, 2),
+    'application/json',
+  );
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -52,7 +59,13 @@ export function parseImport(text: string): AppData {
     worship: isObj(candidate.worship) ? (candidate.worship as AppData['worship']) : {},
     duas: arr(candidate.duas, base.duas),
     tasbih: isObj(candidate.tasbih) ? { ...base.tasbih, ...(candidate.tasbih as object) } : base.tasbih,
-    settings: isObj(candidate.settings) ? { ...base.settings, ...(candidate.settings as object) } : base.settings,
+    settings: isObj(candidate.settings)
+      ? {
+          ...base.settings,
+          ...(candidate.settings as object),
+          prayer: normalizePrayerSettings((candidate.settings as Record<string, unknown>).prayer),
+        }
+      : base.settings,
   };
 }
 
