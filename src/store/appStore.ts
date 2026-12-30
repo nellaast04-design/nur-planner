@@ -14,7 +14,8 @@ import type {
   Settings,
   TasbihState,
 } from '../types';
-import { createDefaultBacaan, createDefaultData, normalizePrayerSettings } from '../data/defaults';
+import { DATA_VERSION, createDefaultBacaan, createDefaultData, normalizePrayerSettings } from '../data/defaults';
+import { migrateDuas } from '../data/defaultDuas';
 import { STORAGE_KEY, uid } from '../utils/storage';
 import { clamp } from '../utils/calculations';
 import { todayKey } from '../utils/date';
@@ -276,6 +277,8 @@ export const useAppStore = create<AppState>()(
         return {
           ...current,
           ...p,
+          ...(p.duas ? { duas: migrateDuas(p.duas, p.version ?? 1) } : {}),
+          version: DATA_VERSION,
           bacaan: normalizeBacaan(p.bacaan),
           settings: {
             ...current.settings,

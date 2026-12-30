@@ -113,7 +113,7 @@ export default function Worship() {
           {practices.length === 0 ? (
             <EmptyState emoji="📿" title="Belum ada amalan custom." description="Tambahkan amalan sunnah sesuai kemampuan." />
           ) : (
-            <ul className="grid gap-1">
+            <ul className="grid grid-cols-[minmax(0,1fr)] gap-1">
               {practices.map((p) => (
                 <PracticeCard
                   key={p.id}

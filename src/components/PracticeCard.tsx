@@ -1,8 +1,16 @@
 import { useState } from 'react';
-import { Minus, Pencil, Plus, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BookOpen, Minus, Pencil, Plus, X } from 'lucide-react';
 import type { Practice, PracticeLog } from '../types';
 import { PRACTICE_CATEGORIES } from '../data/constants';
 import { Checkbox, IconButton, ProgressBar, cn } from './ui';
+
+/** Amalan bawaan yang punya bacaan/doa di aplikasi. */
+const READING_LINKS: Record<string, { to: string; label: string }> = {
+  'pr-tahajud': { to: '/doa?cari=Tahajud', label: 'Doa Sholat Tahajud' },
+  'pr-dhuha': { to: '/doa?cari=Dhuha', label: 'Doa Sholat Dhuha' },
+  'pr-dzikir': { to: '/dzikir', label: 'Bacaan Dzikir Pagi & Petang' },
+};
 
 interface PracticeCardProps {
   practice: Practice;
@@ -36,6 +44,16 @@ export function PracticeCard({ practice, log, onToggle, onCount, onEdit, onDelet
           )}
         </button>
         <div className="flex shrink-0 gap-2">
+          {READING_LINKS[practice.id] && (
+            <Link
+              to={READING_LINKS[practice.id].to}
+              aria-label={READING_LINKS[practice.id].label}
+              title={READING_LINKS[practice.id].label}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-line bg-soft text-primary-ink transition active:scale-90"
+            >
+              <BookOpen size={17} />
+            </Link>
+          )}
           <IconButton label={`Edit ${practice.name}`} onClick={onEdit}>
             <Pencil size={16} />
           </IconButton>

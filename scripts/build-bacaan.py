@@ -3,6 +3,7 @@
 Membangun data bacaan Nur Planner:
   - src/data/dzikir.ts          (Dzikir Pagi & Petang)
   - src/data/quran/al-waqiah.json (Surat Al-Waqi'ah)
+  - src/data/doaSholat.ts       (Doa Sholat Dhuha & Tahajud)
 
 SUMBER
   * Teks Arab dzikir, jumlah bacaan & penanda pagi/petang:
@@ -13,13 +14,22 @@ SUMBER
     Al-Ikhlas, Al-Falaq, An-Nas):
       rioastamal/quran-json (sumber: quran.kemenag.go.id)
       https://github.com/rioastamal/quran-json
+  * Doa Tahajud (HR. Bukhari no. 1120) & doa setelah Dhuha (Al-Adab Al-Mufrad
+    no. 621 versi Sunnah.com / 619 cetakan lain): teks Arab dari AhmedBaset/hadith-json
+    https://github.com/AhmedBaset/hadith-json (bukhari.json, aladab_almufrad.json)
+  * Doa Dhuha versi panjang ("Allahumma innadh-dhuha'a dhuha'uka...") bukan hadits;
+    masyhur dalam kitab fiqih (mis. I'anatut Thalibin). Teks Arab diambil dari
+    fadillaoegi/Dil-alquran (assets/json/doa_umum.json) dan sudah dicocokkan dengan
+    beberapa sumber lain (dapoi/Muslim-Q, ilhamhanif536/ppdt, ahlanhabib/Quran-Saku,
+    ilmualam/quran) — lafaznya sama.
   * Transliterasi latin & terjemahan Indonesia untuk dzikir non-ayat ditulis
     untuk aplikasi ini (lihat LATIN & TERJEMAH di bawah). Mohon tetap
     dicocokkan dengan buku dzikir yang Anda percaya.
 
 PEMAKAIAN
   python3 scripts/build-bacaan.py <folder-sumber>
-  folder-sumber berisi: ar.json (Adhkar-DB) dan 1.json, 2.json, 56.json, 112.json,
+  folder-sumber berisi: ar.json (Adhkar-DB), bukhari.json, aladab_almufrad.json,
+  doa_umum.json, dan 1.json, 2.json, 56.json, 112.json,
   113.json, 114.json (quran-json/surah).
 """
 import json
@@ -274,6 +284,88 @@ def build_waqiah():
     print(f"al-waqiah: {len(ayat)} ayat")
 
 
+def hadith(book: str, needle: str, hid: int) -> str:
+    d = json.loads((SRC / f"{book}.json").read_text(encoding="utf-8"))
+    h = next(h for h in d["hadiths"] if h["id"] == hid)
+    text = unicodedata.normalize("NFC", h["arabic"])
+    assert needle in text, f"{book} {hid} tidak berisi teks yang dicari"
+    return text
+
+
+def build_doa_sholat():
+    # --- Tahajud: matan doa di antara tanda kutip pertama.
+    # Dataset memakai penomoran sendiri: id 1088 = Bukhari no. 1120 (selisih tetap 32).
+    raw = hadith("bukhari", "يَتَهَجَّدُ", 1088)
+    q = '\u200f"\u200f'
+    matan = raw.split(q)[1].strip()
+    # Buang keraguan perawi "ـ أَوْ لاَ إِلَهَ غَيْرُكَ ـ" & ganti sisipan perawi dengan ﷺ.
+    matan = matan.replace(" ـ أَوْ لاَ إِلَهَ غَيْرُكَ ـ", "")
+    matan = matan.replace("وَمُحَمَّدٌ صلى الله عليه وسلم حَقٌّ", "وَمُحَمَّدٌ ﷺ حَقٌّ")
+    assert matan.startswith("اللَّهُمَّ لَكَ الْحَمْدُ") and matan.endswith("لاَ إِلَهَ إِلاَّ أَنْتَ"), matan[-40:]
+    # Tambahan riwayat Sufyan dari Abdul Karim Abu Umayyah dalam hadits yang sama.
+    tambahan = raw.split(q)[3].strip()
+    assert tambahan == "وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ", tambahan
+    tahajud = f"{matan}، {tambahan}"
+
+    # --- Dhuha (hadits Aisyah): matan setelah "ثُمَّ قَالَ‏:‏"
+    raw = hadith("aladab_almufrad", "الضُّحَى", 48010)
+    dhuha_pendek = raw.split("ثُمَّ قَالَ\u200f:\u200f ")[1].split("، حَتَّى")[0].strip()
+    assert dhuha_pendek == "اللَّهُمَّ اغْفِرْ لِي، وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ", dhuha_pendek
+
+    # --- Dhuha versi panjang
+    umum = json.loads((SRC / "doa_umum.json").read_text(encoding="utf-8"))["data"]
+    item = next(x for x in umum if x["nama"] == "Doa Setelah Shalat Dhuha")
+    dhuha_panjang = unicodedata.normalize("NFC", item["ar"].strip())
+    assert dhuha_panjang.startswith("اللَّهُمَّ إِنَّ الضُّحَاءَ ضُحَاؤُكَ")
+
+    out = [
+        {
+            "id": "dua-sholat-dhuha",
+            "title": "Doa Setelah Sholat Dhuha",
+            "category": "ibadah",
+            "arabic": dhuha_panjang,
+            "transliteration": "Allaahumma innadh-dhuhaa-a dhuhaa-uka, wal-bahaa-a bahaa-uka, wal-jamaala jamaaluka, wal-quwwata quwwatuka, wal-qudrata qudratuka, wal-'ishmata 'ishmatuka. Allaahumma in kaana rizqii fis-samaa-i fa anzilhu, wa in kaana fil-ardhi fa akhrijhu, wa in kaana mu'assaran fa yassirhu, wa in kaana haraaman fa thahhirhu, wa in kaana ba'iidan fa qarribhu, bihaqqi dhuhaa-ika wa bahaa-ika wa jamaalika wa quwwatika wa qudratika, aatinii maa aataita 'ibaadakash-shaalihiin.",
+            "translation": "Ya Allah, sesungguhnya waktu dhuha adalah waktu dhuha-Mu, keagungan adalah keagungan-Mu, keindahan adalah keindahan-Mu, kekuatan adalah kekuatan-Mu, kekuasaan adalah kekuasaan-Mu, dan penjagaan adalah penjagaan-Mu. Ya Allah, jika rezekiku berada di langit maka turunkanlah, jika berada di bumi maka keluarkanlah, jika sulit maka mudahkanlah, jika haram maka sucikanlah, jika jauh maka dekatkanlah. Dengan hak waktu dhuha-Mu, keagungan-Mu, keindahan-Mu, kekuatan-Mu, dan kekuasaan-Mu, berikanlah kepadaku apa yang telah Engkau berikan kepada hamba-hamba-Mu yang saleh.",
+            "source": "Doa masyhur dalam kitab fiqih (mis. I'anatut Thalibin), bukan lafaz hadits",
+            "notes": "Dibaca setelah salam sholat Dhuha. Doa ini diamalkan banyak ulama, namun lafaznya tidak berasal dari hadits Nabi ﷺ.",
+            "target": 1,
+        },
+        {
+            "id": "dua-sholat-dhuha-hadits",
+            "title": "Doa Setelah Dhuha (Riwayat Aisyah)",
+            "category": "ibadah",
+            "arabic": dhuha_pendek,
+            "transliteration": "Allaahummaghfir lii, wa tub 'alayya, innaka antat-tawwaabur-rahiim.",
+            "translation": "Ya Allah, ampunilah aku dan terimalah tobatku. Sesungguhnya Engkau Maha Penerima tobat lagi Maha Penyayang.",
+            "source": "HR. Bukhari dalam Al-Adab Al-Mufrad no. 621 (penomoran Sunnah.com; cetakan lain no. 619), dishahihkan Al-Albani",
+            "notes": "Aisyah meriwayatkan: Rasulullah ﷺ sholat Dhuha lalu membaca doa ini hingga 100 kali.",
+            "target": 100,
+        },
+        {
+            "id": "dua-sholat-tahajud",
+            "title": "Doa Sholat Tahajud",
+            "category": "ibadah",
+            "arabic": tahajud,
+            "transliteration": "Allaahumma lakal-hamdu anta qayyimus-samaawaati wal-ardhi wa man fiihinn, wa lakal-hamdu laka mulkus-samaawaati wal-ardhi wa man fiihinn, wa lakal-hamdu anta nuurus-samaawaati wal-ardh, wa lakal-hamdu antal-haqq, wa wa'dukal-haqq, wa liqaa-uka haqq, wa qauluka haqq, wal-jannatu haqq, wan-naaru haqq, wan-nabiyyuuna haqq, wa muhammadun shallallaahu 'alaihi wa sallama haqq, was-saa'atu haqq. Allaahumma laka aslamtu, wa bika aamantu, wa 'alaika tawakkaltu, wa ilaika anabtu, wa bika khaashamtu, wa ilaika haakamtu, faghfir lii maa qaddamtu wa maa akhkhartu, wa maa asrartu wa maa a'lantu, antal-muqaddimu wa antal-mu-akhkhiru, laa ilaaha illaa anta, wa laa haula wa laa quwwata illaa billaah.",
+            "translation": "Ya Allah, bagi-Mu segala puji, Engkaulah penegak langit dan bumi serta siapa saja yang ada di dalamnya. Bagi-Mu segala puji, milik-Mu kerajaan langit dan bumi serta siapa saja yang ada di dalamnya. Bagi-Mu segala puji, Engkaulah cahaya langit dan bumi. Bagi-Mu segala puji, Engkaulah Yang Mahabenar, janji-Mu benar, pertemuan dengan-Mu benar, firman-Mu benar, surga itu benar, neraka itu benar, para nabi itu benar, Muhammad ﷺ itu benar, dan hari Kiamat itu benar. Ya Allah, kepada-Mu aku berserah diri, kepada-Mu aku beriman, kepada-Mu aku bertawakal, kepada-Mu aku kembali, dengan (pertolongan)-Mu aku berdebat, dan kepada-Mu aku berhukum. Maka ampunilah dosaku yang telah lalu dan yang akan datang, yang aku sembunyikan dan yang aku tampakkan. Engkaulah Yang Mendahulukan dan Engkaulah Yang Mengakhirkan, tidak ada tuhan yang berhak disembah selain Engkau. Tidak ada daya dan kekuatan kecuali dengan pertolongan Allah.",
+            "source": "HR. Bukhari no. 1120 (juga Muslim no. 769)",
+            "notes": "Dibaca Rasulullah ﷺ ketika bangun malam untuk sholat Tahajud. Kalimat penutup \"wa laa haula wa laa quwwata illaa billaah\" adalah tambahan riwayat Sufyan dalam hadits yang sama.",
+            "target": 1,
+        },
+    ]
+    body = json.dumps(out, ensure_ascii=False, indent=2)
+    ts = (
+        "// Dihasilkan oleh scripts/build-bacaan.py — jangan diedit manual.\n"
+        "// Arab Tahajud & Dhuha (hadits): AhmedBaset/hadith-json. Dhuha versi panjang: lihat skrip.\n"
+        "import type { Dua } from '../types';\n\n"
+        "export const DOA_SHOLAT: Omit<Dua, 'favorite' | 'readCount' | 'createdAt'>[] = "
+        f"{body};\n"
+    )
+    (ROOT / "src/data/doaSholat.ts").write_text(ts, encoding="utf-8")
+    print(f"doa sholat: {len(out)} doa")
+
+
 if __name__ == "__main__":
     build_dzikir()
     build_waqiah()
+    build_doa_sholat()

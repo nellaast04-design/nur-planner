@@ -1,5 +1,5 @@
-import { useDeferredValue, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Plus, Search, X } from 'lucide-react';
 import { BacaanShortcuts } from '../components/BacaanShortcuts';
 import type { Dua as DuaType, DuaCategory } from '../types';
@@ -28,12 +28,22 @@ export default function DuaPage() {
   const setTasbih = useAppStore((s) => s.setTasbih);
   const navigate = useNavigate();
 
-  const [query, setQuery] = useState('');
+  const [params] = useSearchParams();
+  const cari = params.get('cari');
+  const [query, setQuery] = useState(cari ?? '');
   const deferredQuery = useDeferredValue(query);
   const [filter, setFilter] = useLocalStorage<Filter>('nur-planner:dua-filter', 'all');
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<DuaType | null>(null);
   const [deleting, setDeleting] = useState<DuaType | null>(null);
+
+  // Dibuka dari tautan (?cari=...) → tampilkan semua kategori agar hasil tidak tersaring.
+  useEffect(() => {
+    if (cari) {
+      setQuery(cari);
+      setFilter('all');
+    }
+  }, [cari, setFilter]);
 
   const results = useMemo(() => {
     const q = normalize(deferredQuery.trim());

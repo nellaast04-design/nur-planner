@@ -5,7 +5,7 @@ import { createDefaultDuas } from './defaultDuas';
 import { PRAYERS } from './constants';
 import { addDays, todayKey } from '../utils/date';
 
-export const DATA_VERSION = 1;
+export const DATA_VERSION = 2;
 
 export function createDefaultGoals(now = new Date()): Goal[] {
   const iso = now.toISOString();

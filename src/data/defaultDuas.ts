@@ -1,4 +1,5 @@
 import type { Dua } from '../types';
+import { DOA_SHOLAT } from './doaSholat';
 
 type DuaSeed = Omit<Dua, 'favorite' | 'readCount' | 'createdAt'> & {
   favorite?: boolean;
@@ -171,8 +172,23 @@ const seeds: DuaSeed[] = [
   },
 ];
 
+/** Doa yang ditambahkan di versi data 2 (untuk melengkapi data pengguna lama). */
+export const DUAS_V2: DuaSeed[] = DOA_SHOLAT;
+
+const toDua = (s: DuaSeed, now: string): Dua => ({ ...s, favorite: s.favorite ?? false, readCount: 0, createdAt: now });
+
+/**
+ * Tambahkan doa bawaan yang baru ke data lama (sekali saja, berdasarkan versi data),
+ * tanpa menduplikasi bila id sudah ada.
+ */
+export function migrateDuas(duas: Dua[], fromVersion: number, now = new Date().toISOString()): Dua[] {
+  if (fromVersion >= 2) return duas;
+  const ids = new Set(duas.map((d) => d.id));
+  return [...duas, ...DUAS_V2.filter((s) => !ids.has(s.id)).map((s) => toDua(s, now))];
+}
+
 export function createDefaultDuas(now = new Date().toISOString()): Dua[] {
-  return seeds.map((s) => ({
+  return [...seeds, ...DUAS_V2].map((s) => ({
     ...s,
     favorite: s.favorite ?? false,
     readCount: 0,

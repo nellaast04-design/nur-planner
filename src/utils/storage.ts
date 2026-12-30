@@ -1,5 +1,6 @@
 import type { AppData } from '../types';
 import { DATA_VERSION, createDefaultData, normalizePrayerSettings } from '../data/defaults';
+import { migrateDuas } from '../data/defaultDuas';
 
 export const STORAGE_KEY = 'nur-planner:data';
 
@@ -57,7 +58,9 @@ export function parseImport(text: string): AppData {
     goals: arr(candidate.goals, base.goals),
     practices: arr(candidate.practices, base.practices),
     worship: isObj(candidate.worship) ? (candidate.worship as AppData['worship']) : {},
-    duas: arr(candidate.duas, base.duas),
+    duas: Array.isArray(candidate.duas)
+      ? migrateDuas(candidate.duas as AppData['duas'], typeof candidate.version === 'number' ? candidate.version : 1)
+      : base.duas,
     tasbih: isObj(candidate.tasbih) ? { ...base.tasbih, ...(candidate.tasbih as object) } : base.tasbih,
     bacaan: isObj(candidate.bacaan) ? { ...base.bacaan, ...(candidate.bacaan as object) } : base.bacaan,
     settings: isObj(candidate.settings)
