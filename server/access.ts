@@ -142,7 +142,7 @@ export async function verifyWithMayar(env: Env, code: string): Promise<MayarChec
   const base = (env.MAYAR_API_BASE || 'https://api.mayar.id').replace(/\/+$/, '');
   let res: Response;
   try {
-    res = await fetch(`${base}/software/v1/license/verify`, {
+    res = await fetch(`${base}/software/v2/license/verify`, {
       method: 'POST',
       headers: { authorization: `Bearer ${env.MAYAR_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({ licenseCode: code, productId: env.MAYAR_PRODUCT_ID }),
@@ -150,6 +150,8 @@ export async function verifyWithMayar(env: Env, code: string): Promise<MayarChec
   } catch (e) {
     return { ok: false, reason: 'error', detail: String(e) };
   }
+  // 400 juga dipakai Mayar untuk "Activation limit reached"; batas perangkat diatur oleh server ini sendiri,
+  // jadi di Mayar batas aktivasinya harus "Tidak terbatas".
   if (res.status === 404 || res.status === 400 || res.status === 422) return { ok: false, reason: 'invalid' };
   if (!res.ok) return { ok: false, reason: 'error', detail: `HTTP ${res.status}` };
   const data = (await res.json().catch(() => null)) as {

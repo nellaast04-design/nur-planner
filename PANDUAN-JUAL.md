@@ -22,7 +22,7 @@ Server kecilnya memakai **Cloudflare Pages + Functions** (paket gratis):
 2. **Produk → Software License → Create**:
    - Nama: `Nur Planner – Islamic Life Planner`
    - Harga: `49000`
-   - Activation Code Limit: `2`
+   - Activation Code Limit: **Tidak terbatas** (batas 2 perangkat diatur oleh server Nur Planner; tiap pemeriksaan kode dihitung Mayar sebagai pemakaian)
    - Notes (tampil setelah bayar): `Terima kasih! Kode lisensi Anda ada di email ini. Aktifkan di: <ALAMAT-BARU>/aktivasi/`
 3. Catat **ID produk** (dari halaman detail produk atau URL-nya) dan **tautan halaman bayar** produk.
 4. **Integrasi → API Key**: buat API key. Jangan tempel API key di chat; Claude akan memintanya lewat formulir aman.
