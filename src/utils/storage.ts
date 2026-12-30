@@ -59,6 +59,7 @@ export function parseImport(text: string): AppData {
     worship: isObj(candidate.worship) ? (candidate.worship as AppData['worship']) : {},
     duas: arr(candidate.duas, base.duas),
     tasbih: isObj(candidate.tasbih) ? { ...base.tasbih, ...(candidate.tasbih as object) } : base.tasbih,
+    bacaan: isObj(candidate.bacaan) ? { ...base.bacaan, ...(candidate.bacaan as object) } : base.bacaan,
     settings: isObj(candidate.settings)
       ? {
           ...base.settings,

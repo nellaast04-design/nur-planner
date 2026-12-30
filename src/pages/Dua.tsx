@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Search, X } from 'lucide-react';
+import { BacaanShortcuts } from '../components/BacaanShortcuts';
 import type { Dua as DuaType, DuaCategory } from '../types';
 import { useDua } from '../hooks/useDua';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -106,6 +107,8 @@ export default function DuaPage() {
             <Plus size={17} strokeWidth={2.6} /> <span className="hidden min-[380px]:inline">Tambah</span> Doa
           </button>
         </div>
+
+        <BacaanShortcuts className="mt-5" />
 
         {/* Search */}
         <div className="relative mt-5">

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { CircleDot, Clock } from 'lucide-react';
+import { BookOpen, CircleDot, Clock, Sunrise } from 'lucide-react';
 import { NAV_ITEMS } from './navItems';
 import { Logo } from './Logo';
 import { cn } from './ui';
@@ -14,6 +14,8 @@ export function Sidebar() {
           NAV_ITEMS[0],
           { to: '/jadwal', label: 'Jadwal Sholat', icon: Clock },
           ...NAV_ITEMS.slice(1, 4),
+          { to: '/dzikir', label: 'Dzikir Pagi & Petang', icon: Sunrise },
+          { to: '/al-waqiah', label: "Al-Waqi'ah", icon: BookOpen },
           { to: '/tasbih', label: 'Tasbih', icon: CircleDot },
           NAV_ITEMS[4],
         ].map(

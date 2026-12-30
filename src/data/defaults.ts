@@ -1,4 +1,4 @@
-import type { AppData, DailyWorship, Goal, Practice, PrayerId, PrayerSettings } from '../types';
+import type { AppData, BacaanState, DailyWorship, Goal, Practice, PrayerId, PrayerSettings } from '../types';
 import { DEFAULT_SAVED_LOCATIONS } from './locations';
 import { DEFAULT_ADJUSTMENTS } from '../utils/prayerTimes';
 import { createDefaultDuas } from './defaultDuas';
@@ -107,6 +107,10 @@ export function normalizePrayerSettings(raw: unknown): PrayerSettings {
   };
 }
 
+export function createDefaultBacaan(): BacaanState {
+  return { dzikir: {}, waqiahLast: 0, waqiahDone: {} };
+}
+
 export function createDefaultData(withDemo = true): AppData {
   const practices = createDefaultPractices();
   return {
@@ -116,6 +120,7 @@ export function createDefaultData(withDemo = true): AppData {
     worship: withDemo ? createDemoWorship(practices) : {},
     duas: createDefaultDuas(),
     tasbih: { label: 'Subhanallah', count: 0, target: 33, log: {} },
+    bacaan: createDefaultBacaan(),
     settings: {
       name: '',
       mode: 'light',

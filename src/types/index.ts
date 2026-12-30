@@ -149,6 +149,29 @@ export interface Settings {
   prayer: PrayerSettings;
 }
 
+export type DzikirTime = 'pagi' | 'petang';
+
+export interface Dzikir {
+  id: string;
+  title: string;
+  /** both = dibaca pagi & petang */
+  time: 'both' | DzikirTime;
+  count: number;
+  arabic: string;
+  latin: string;
+  translation: string;
+  source: string;
+}
+
+export interface BacaanState {
+  /** hitungan per tanggal → sesi → id dzikir */
+  dzikir: Record<string, Partial<Record<DzikirTime, Record<string, number>>>>;
+  /** ayat Al-Waqi'ah terakhir dibaca (0 = belum) */
+  waqiahLast: number;
+  /** tanggal-tanggal Al-Waqi'ah selesai dibaca */
+  waqiahDone: Record<string, boolean>;
+}
+
 export interface AppData {
   version: number;
   goals: Goal[];
@@ -156,5 +179,6 @@ export interface AppData {
   worship: Record<string, DailyWorship>;
   duas: Dua[];
   tasbih: TasbihState;
+  bacaan: BacaanState;
   settings: Settings;
 }

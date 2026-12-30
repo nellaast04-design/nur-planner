@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type {
   AppData,
+  BacaanState,
+  DzikirTime,
   DailyWorship,
   Dua,
   Goal,
@@ -12,7 +14,7 @@ import type {
   Settings,
   TasbihState,
 } from '../types';
-import { createDefaultData, normalizePrayerSettings } from '../data/defaults';
+import { createDefaultBacaan, createDefaultData, normalizePrayerSettings } from '../data/defaults';
 import { STORAGE_KEY, uid } from '../utils/storage';
 import { clamp } from '../utils/calculations';
 import { todayKey } from '../utils/date';
@@ -49,6 +51,11 @@ interface Actions {
   tasbihTap: () => number;
   tasbihUndo: () => void;
   tasbihReset: () => void;
+  // bacaan (dzikir & Al-Waqi'ah)
+  setDzikirCount: (date: string, time: DzikirTime, id: string, value: number) => void;
+  resetDzikir: (date: string, time: DzikirTime) => void;
+  setWaqiahLast: (ayat: number) => void;
+  setWaqiahDone: (date: string, done: boolean) => void;
   // settings & data
   updateSettings: (patch: Partial<Settings>) => void;
   updatePrayerSettings: (patch: Partial<PrayerSettings>) => void;
@@ -57,6 +64,16 @@ interface Actions {
 }
 
 export type AppState = AppData & Actions;
+
+export function normalizeBacaan(raw?: Partial<BacaanState>): BacaanState {
+  const d = createDefaultBacaan();
+  if (!raw || typeof raw !== 'object') return d;
+  return {
+    dzikir: raw.dzikir && typeof raw.dzikir === 'object' ? raw.dzikir : d.dzikir,
+    waqiahLast: Number.isFinite(raw.waqiahLast) ? Number(raw.waqiahLast) : 0,
+    waqiahDone: raw.waqiahDone && typeof raw.waqiahDone === 'object' ? raw.waqiahDone : d.waqiahDone,
+  };
+}
 
 const emptyDay = (date: string): DailyWorship => ({ date, prayers: {}, practices: {} });
 
@@ -214,11 +231,33 @@ export const useAppStore = create<AppState>()(
         },
         tasbihReset: () => set((s) => ({ tasbih: { ...s.tasbih, count: 0 } })),
 
+        // ===== Bacaan =====
+        setDzikirCount: (date, time, id, value) =>
+          set((s) => {
+            const day = s.bacaan.dzikir[date] ?? {};
+            const session = { ...(day[time] ?? {}), [id]: Math.max(0, value) };
+            return { bacaan: { ...s.bacaan, dzikir: { ...s.bacaan.dzikir, [date]: { ...day, [time]: session } } } };
+          }),
+        resetDzikir: (date, time) =>
+          set((s) => {
+            const day = { ...(s.bacaan.dzikir[date] ?? {}) };
+            delete day[time];
+            return { bacaan: { ...s.bacaan, dzikir: { ...s.bacaan.dzikir, [date]: day } } };
+          }),
+        setWaqiahLast: (ayat) => set((s) => ({ bacaan: { ...s.bacaan, waqiahLast: ayat } })),
+        setWaqiahDone: (date, done) =>
+          set((s) => {
+            const waqiahDone = { ...s.bacaan.waqiahDone };
+            if (done) waqiahDone[date] = true;
+            else delete waqiahDone[date];
+            return { bacaan: { ...s.bacaan, waqiahDone } };
+          }),
+
         // ===== Settings & data =====
         updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
         updatePrayerSettings: (patch) =>
           set((s) => ({ settings: { ...s.settings, prayer: { ...s.settings.prayer, ...patch } } })),
-        replaceAll: (data) => set(() => ({ ...data })),
+        replaceAll: (data) => set(() => ({ ...data, bacaan: normalizeBacaan(data.bacaan) })),
         resetAll: (withDemo) =>
           set((s) => {
             const fresh = createDefaultData(withDemo);
@@ -237,6 +276,7 @@ export const useAppStore = create<AppState>()(
         return {
           ...current,
           ...p,
+          bacaan: normalizeBacaan(p.bacaan),
           settings: {
             ...current.settings,
             ...(p.settings ?? {}),
@@ -251,6 +291,7 @@ export const useAppStore = create<AppState>()(
         worship: s.worship,
         duas: s.duas,
         tasbih: s.tasbih,
+        bacaan: s.bacaan,
         settings: s.settings,
       }),
     },
@@ -267,6 +308,7 @@ export function getAppData(): AppData {
     worship: s.worship,
     duas: s.duas,
     tasbih: s.tasbih,
+    bacaan: s.bacaan,
     settings: s.settings,
   };
 }

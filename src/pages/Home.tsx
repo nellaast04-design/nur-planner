@@ -8,6 +8,7 @@ import { PRAYERS, DUA_CATEGORIES } from '../data/constants';
 import { LogoMark } from '../components/Logo';
 import { WeekChart } from '../components/WeekChart';
 import { NextPrayerCard } from '../components/NextPrayerCard';
+import { BacaanShortcuts } from '../components/BacaanShortcuts';
 import { ProgressBar, cn } from '../components/ui';
 import { formatHijri, formatLong, greeting, todayKey } from '../utils/date';
 import { weekAverage } from '../utils/calculations';
@@ -135,6 +136,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Bacaan harian */}
+      <BacaanShortcuts />
 
       {/* Ringkasan */}
       <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

@@ -10,3 +10,4 @@ export * from './ProgressBar';
 export * from './Segmented';
 export * from './Toaster';
 export { cn } from './cn';
+export { ToggleChip } from './ToggleChip';
