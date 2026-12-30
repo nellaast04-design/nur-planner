@@ -1,0 +1,16 @@
+# Konfigurasi Cloudflare Pages untuk Nur Planner (situs berbayar).
+# Rahasia (MAYAR_API_KEY, COOKIE_SECRET, KODE_KHUSUS) TIDAK ditulis di sini:
+# simpan lewat dashboard Cloudflare atau `wrangler pages secret put`.
+name = "nur-planner"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[vars]
+MAYAR_API_BASE = "https://api.mayar.id"
+MAX_DEVICES = "2"
+# Isi dengan ID produk Software License di Mayar.
+MAYAR_PRODUCT_ID = ""
+
+[[kv_namespaces]]
+binding = "NUR_KV"
+id = "f1b17c44768c47bb93fc1aa0ac9a53b0"
